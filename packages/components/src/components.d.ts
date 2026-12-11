@@ -717,7 +717,7 @@ export namespace Components {
      */
     toggle: () => Promise<void>;
     /**
-     * Type of notification for different visual styling and icons. - info: General information (blue) - success: Success messages (green)  - warning: Warning messages (orange) - error: Error messages (red)
+     * Type of notification for different visual styling and icons. - info: General information (blue) - success: Success messages (green) - warning: Warning messages (orange) - error: Error messages (red)
      * @default 'info'
      */
     type: 'info' | 'success' | 'warning' | 'error';
@@ -2571,7 +2571,7 @@ declare namespace LocalJSX {
      */
     showIcon?: boolean;
     /**
-     * Type of notification for different visual styling and icons. - info: General information (blue) - success: Success messages (green)  - warning: Warning messages (orange) - error: Error messages (red)
+     * Type of notification for different visual styling and icons. - info: General information (blue) - success: Success messages (green) - warning: Warning messages (orange) - error: Error messages (red)
      * @default 'info'
      */
     type?: 'info' | 'success' | 'warning' | 'error';

@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <!-- Required: node-wot browser bundle for WoT functionality -->
+    <script src="https://cdn.jsdelivr.net/npm/@node-wot/browser-bundle@latest/dist/wot-bundle.min.js"></script>
+    <!-- Load all components -->
+    <script type="module" src="./packages/components/www/build/ui-wot-components.esm.js"></script>
+  </head>
+
+  <body>
+    <ui-slider id="integer" label="Integer" min="0" max="100" value="50"></ui-slider>
+  </body>
+  <script>
+    // Put your TD connection logic here, use defined methods for ease
+
+    (async () => {
+      // Wait for components to be defined
+      await Promise.all(['ui-slider'].map(tag => customElements.whenDefined(tag)));
+
+      // Initialize WoT and consume Thing Description
+      const servient = new window.WoT.Core.Servient();
+      servient.addClientFactory(new window.WoT.Http.HttpClientFactory());
+      const wot = await servient.start();
+      const td = await fetch('http://plugfest.thingweb.io/http-data-schema-thing').then(r => r.json());
+      const thing = await wot.consume(td);
+
+      // Connect components manually - wait for the component to be ready
+      const slider = document.getElementById('integer');
+      await slider.componentOnReady();
+      const curVal = await (await thing.readProperty('int')).value();
+      console.log(`Initial value: ${curVal}`);
+      await slider.setValue(curVal, {
+        writeOperation: async value => {
+          await thing.writeProperty('int', value);
+        },
+      });
+    })();
+  </script>
+</html>

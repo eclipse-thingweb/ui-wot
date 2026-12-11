@@ -5,7 +5,7 @@ import { TDInputPage } from './pages/TDInputPage';
 import { AffordanceSelectionPage } from './pages/AffordanceSelectionPage';
 import { ComponentCanvasPage } from './pages/ComponentCanvasPage';
 import './styles/theme.css';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { NavbarProvider } from './context/NavbarContext';
 
@@ -35,14 +35,14 @@ function App() {
   return (
     <ThemeProvider>
       <AppProvider>
-        <BrowserRouter
+        <HashRouter
           future={{
             v7_startTransition: true,
             v7_relativeSplatPath: true,
           }}
         >
           <RouterSync />
-        </BrowserRouter>
+        </HashRouter>
       </AppProvider>
     </ThemeProvider>
   );
